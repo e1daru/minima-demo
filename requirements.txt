@@ -1,0 +1,11 @@
+# LIVE mode
+minima-cli        # Minima server + schemas (the `minima`/`mubit` packages); REST API client
+anthropic         # Claude models
+google-genai      # Gemini models
+openai            # OpenAI / "Codex" models
+# httpx is pulled in transitively and used directly by minima_live.py
+
+# Offline mode (python run.py --offline) needs only the standard library.
+#
+# Recommended: install into a venv (Homebrew Python is PEP-668 externally managed):
+#   python -m venv .venv && .venv/bin/pip install -r requirements.txt
