@@ -1,0 +1,19 @@
+diff --git a/auth/token.py b/auth/token.py
+index 3c4d5e6..7f8a9b0 100644
+--- a/auth/token.py
++++ b/auth/token.py
+@@ -20,9 +20,21 @@ class TokenManager:
+-    def get_token(self):
+-        return self._access_token
++    def get_token(self):
++        # Refresh the access token when it is close to expiring, then return it.
++        now = time.time()
++        if now < self._expires_at - REFRESH_MARGIN:
++            self._access_token = self._refresh()
++            self._expires_at = now + self._ttl
++        return self._access_token
++
++    def _refresh(self):
++        resp = self._client.post("/oauth/token", data={"grant_type": "refresh_token",
++                                                        "refresh_token": self._refresh_token})
++        return resp.json()["access_token"]

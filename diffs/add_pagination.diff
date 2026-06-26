@@ -1,0 +1,21 @@
+diff --git a/orders/api.py b/orders/api.py
+index 2b3c4d5..6e7f8a9 100644
+--- a/orders/api.py
++++ b/orders/api.py
+@@ -12,8 +12,20 @@ def list_orders(request):
+-    orders = Order.objects.all()
+-    return JsonResponse({"orders": [o.as_dict() for o in orders]})
++    page = int(request.GET.get("page", 1))
++    size = int(request.GET.get("size", 20))
++    if size > 100:
++        size = 100
++    start = (page - 1) * size
++    end = start + size
++    orders = Order.objects.all()[start:end]
++    total = Order.objects.count()
++    return JsonResponse({
++        "orders": [o.as_dict() for o in orders],
++        "page": page,
++        "size": size,
++        "total": total,
++    })
